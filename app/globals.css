@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* NEO-BRUTALIST CUSTOMIZATIONS */
+  --background: #faf9f7;
+  --foreground: #0a0a0a;
+  --card: #faf9f7;
+  --card-foreground: #0a0a0a;
+  --accent: #e63946;
+  --border: #0a0a0a;
+  --muted: #d1cfcd;
+  --muted-foreground: #5a5855;
+
+  /* SHADCN DEFAULT TOKENS - REQUIRED */
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #0a0a0a;
+  --primary-foreground: #faf9f7;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #0a0a0a;
+  --accent-foreground: #faf9f7;
+  --destructive: #dc2626;
+  --destructive-foreground: #faf9f7;
+  --input: #e5e5e5;
+  --ring: #0a0a0a;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0;
+  --sidebar: #faf9f7;
+  --sidebar-foreground: #0a0a0a;
+  --sidebar-primary: #0a0a0a;
+  --sidebar-primary-foreground: #faf9f7;
+  --sidebar-accent: #e63946;
+  --sidebar-accent-foreground: #faf9f7;
+  --sidebar-border: #0a0a0a;
+  --sidebar-ring: #0a0a0a;
+}
+
+.dark {
+  /* NEO-BRUTALIST DARK MODE */
+  --background: #0a0a0a;
+  --foreground: #faf9f7;
+  --card: #1a1918;
+  --card-foreground: #faf9f7;
+  --accent: #ff5562;
+  --border: #faf9f7;
+  --muted: #3a3835;
+  --muted-foreground: #a09a95;
+
+  /* SHADCN DEFAULT TOKENS - DARK MODE */
+  --popover: #0a0a0a;
+  --popover-foreground: #faf9f7;
+  --primary: #faf9f7;
+  --primary-foreground: #0a0a0a;
+  --secondary: #2d2d2d;
+  --secondary-foreground: #faf9f7;
+  --accent-foreground: #0a0a0a;
+  --destructive: #ef4444;
+  --destructive-foreground: #faf9f7;
+  --input: #2d2d2d;
+  --ring: #faf9f7;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #faf9f7;
+  --sidebar-primary: #faf9f7;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #ff5562;
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: #faf9f7;
+  --sidebar-ring: #faf9f7;
+}
+
+@theme inline {
+  --font-sans: "Space Grotesk", "Geist", "Geist Fallback";
+  --font-mono: "IBM Plex Mono", "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "kern" 1;
+  }
+
+  /* NEO-BRUTALIST TYPOGRAPHY */
+  h1 {
+    @apply text-5xl md:text-7xl font-black leading-tight tracking-tight;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    @apply text-4xl md:text-5xl font-bold leading-tight tracking-tight;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl font-bold;
+  }
+
+  h4 {
+    @apply text-xl font-bold;
+  }
+
+  p {
+    @apply text-base md:text-lg leading-relaxed;
+    line-height: 1.6;
+  }
+
+  a {
+    @apply underline decoration-2 underline-offset-2 transition-colors;
+    text-decoration-color: var(--accent);
+  }
+
+  a:hover {
+    @apply text-accent;
+    text-decoration-color: var(--foreground);
+  }
+
+  /* NEO-BRUTALIST BORDERS & STRUCTURE */
+  .neo-border {
+    @apply border-4 border-foreground;
+  }
+
+  .neo-border-thick {
+    @apply border-8 border-foreground;
+  }
+
+  .neo-box {
+    @apply border-4 border-foreground p-6 md:p-8 bg-card;
+  }
+
+  .neo-grid {
+    @apply grid gap-6 md:gap-8;
+  }
+}
+
+@layer components {
+  /* NEO-BRUTALIST BUTTON */
+  .neo-button {
+    @apply inline-flex items-center justify-center px-6 py-3 md:px-8 md:py-4 font-bold text-base md:text-lg border-3 border-foreground bg-foreground text-background transition-all duration-200 cursor-pointer;
+    letter-spacing: 0.05em;
+  }
+
+  .neo-button:hover {
+    @apply bg-background text-foreground shadow-none;
+  }
+
+  .neo-button-outline {
+    @apply inline-flex items-center justify-center px-6 py-3 md:px-8 md:py-4 font-bold text-base md:text-lg border-3 border-foreground bg-background text-foreground transition-all duration-200 cursor-pointer;
+    letter-spacing: 0.05em;
+  }
+
+  .neo-button-outline:hover {
+    @apply bg-foreground text-background;
+  }
+
+  .neo-button-accent {
+    @apply inline-flex items-center justify-center px-6 py-3 md:px-8 md:py-4 font-bold text-base md:text-lg border-3 border-accent bg-accent text-background transition-all duration-200 cursor-pointer;
+    letter-spacing: 0.05em;
+  }
+
+  .neo-button-accent:hover {
+    @apply bg-background text-accent;
+  }
+}
